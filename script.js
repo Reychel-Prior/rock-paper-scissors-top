@@ -4,14 +4,16 @@ function getComputerChoice(){
     let randNumb = Math.floor(Math.random() * 3) + 1
     console.log(randNumb)
     if (randNumb == 1) {
-        console.log("1")
+        return "rock";
     } else if (randNumb == 2) {
-        console.log("2")
+        return "paper";
     } else if (randNumb == 3) {
-        console.log("3")
+        return "scissors"
     } else {
-        console.log("Error!")
+        return "Error!";
     }
+
+
 }
 
 getComputerChoice()
