@@ -1,6 +1,6 @@
 console.log("Hello!")
 
-function getComputerChoice(){
+function getComputerChoice() {
     let randNumb = Math.floor(Math.random() * 3) + 1
     console.log(randNumb)
     if (randNumb == 1) {
@@ -16,4 +16,13 @@ function getComputerChoice(){
 
 }
 
-getComputerChoice()
+function getHumanChoice() {
+    let message = prompt("Choose your thingy: ")
+    return message
+}
+
+let humanScore = 0
+let computerScore = 0
+
+//let message = getHumanChoice()
+console.log(getHumanChoice())
