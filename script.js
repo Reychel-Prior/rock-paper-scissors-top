@@ -18,7 +18,11 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     let message = prompt("Choose your thingy: ")
-    return message
+    let humanChoice = message == "1" ? "rock"
+                    : message == "2" ? "paper"
+                    : message == "3" ? "scissors"
+                    : "Bro is just writing nonsense"
+    return humanChoice;
 }
 
 let humanScore = 0
