@@ -2,7 +2,6 @@ console.log("Hello!")
 
 function getComputerChoice() {
     let randNumb = Math.floor(Math.random() * 3) + 1
-    console.log(randNumb)
     if (randNumb == 1) {
         return "rock";
     } else if (randNumb == 2) {
@@ -32,20 +31,26 @@ function playRound(humanChoice, computerChoice){
     switch (humanChoice) {
         case "rock":
             if (computerChoice == "paper"){
+                computerScore += 1
                 return "You lose! Paper beats Rock";
             } else if (computerChoice == "scissors"){
+                humanScore += 1
                 return "You win! Rock beats Scissors";
             }
         case "paper":
             if (computerChoice == "rock") {
+                humanScore += 1
                 return "You win! Paper beats Rock"
             } else if (computerChoice == "scissors") {
+                computerScore += 1
                 return "You lose! Scissors beat Paper"
             }
         case "scissors":
             if (computerChoice == "rock") {
+                computerScore += 1
                 return "You lose! Rock beats Scissors"
             } else if (computerChoice == "paper") {
+                humanScore += 1
                 return "You win! Scissors beat paper"
             }
 
