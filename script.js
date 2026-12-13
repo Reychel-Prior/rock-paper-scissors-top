@@ -12,21 +12,51 @@ function getComputerChoice() {
     } else {
         return "Error!";
     }
-
-
 }
 
 function getHumanChoice() {
     let message = prompt("Choose your thingy: ")
-    let humanChoice = message == "1" ? "rock"
-                    : message == "2" ? "paper"
-                    : message == "3" ? "scissors"
-                    : "Bro is just writing nonsense"
-    return humanChoice;
+    return message
+}
+
+// Paper
+// Rock
+// Scissors
+function playRound(humanChoice, computerChoice){
+    humanChoice = humanChoice.toLowerCase()
+    console.log(humanChoice)
+    console.log(computerChoice)
+    if (humanChoice == computerChoice){
+        return "It's a tie! No points";
+    }
+    switch (humanChoice) {
+        case "rock":
+            if (computerChoice == "paper"){
+                return "You lose! Paper beats Rock";
+            } else if (computerChoice == "scissors"){
+                return "You win! Rock beats Scissors";
+            }
+        case "paper":
+            if (computerChoice == "rock") {
+                return "You win! Paper beats Rock"
+            } else if (computerChoice == "scissors") {
+                return "You lose! Scissors beat Paper"
+            }
+        case "scissors":
+            if (computerChoice == "rock") {
+                return "You lose! Rock beats Scissors"
+            } else if (computerChoice == "paper") {
+                return "You win! Scissors beat paper"
+            }
+
+    }
+        
 }
 
 let humanScore = 0
 let computerScore = 0
 
 //let message = getHumanChoice()
-console.log(getHumanChoice())
+let human = getHumanChoice();
+let computer = getComputerChoice();
+console.log(playRound(human, computer)); 
