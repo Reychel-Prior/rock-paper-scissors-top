@@ -7,7 +7,7 @@ function getComputerChoice() {
     } else if (randNumb == 2) {
         return "paper";
     } else if (randNumb == 3) {
-        return "scissors"
+        return "scissors";
     } else {
         return "Error!";
     }
@@ -15,54 +15,13 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     let message = prompt("Choose your thingy: ")
-    return message
+    return message;
 }
 
 // Paper
 // Rock
 // Scissors
-function playRound(humanChoice, computerChoice){
-    humanChoice = humanChoice.toLowerCase()
-    console.log(humanChoice)
-    console.log(computerChoice)
-    if (humanChoice == computerChoice){
-        return "It's a tie! No points";
-    }
-    switch (humanChoice) {
-        case "rock":
-            if (computerChoice == "paper"){
-                computerScore += 1
-                return "You lose! Paper beats Rock";
-            } else if (computerChoice == "scissors"){
-                humanScore += 1
-                return "You win! Rock beats Scissors";
-            }
-            break;
-        case "paper":
-            if (computerChoice == "rock") {
-                humanScore += 1
-                return "You win! Paper beats Rock"
-            } else if (computerChoice == "scissors") {
-                computerScore += 1
-                return "You lose! Scissors beat Paper"
-            }
-            break;
-        case "scissors":
-            if (computerChoice == "rock") {
-                computerScore += 1
-                return "You lose! Rock beats Scissors"
-            } else if (computerChoice == "paper") {
-                humanScore += 1
-                return "You win! Scissors beat paper"
-            }
-            break;
-        default:
-            return "Error, option not found."
-    }
-}
 
-let humanScore = 0
-let computerScore = 0
 
 //let message = getHumanChoice()
 let human = getHumanChoice();
@@ -70,3 +29,48 @@ let computer = getComputerChoice();
 console.log(playRound(human, computer));
 
 
+function playGame(){
+
+    function playRound(humanChoice, computerChoice){
+        humanChoice = humanChoice.toLowerCase()
+        console.log(humanChoice)
+        console.log(computerChoice)
+        if (humanChoice == computerChoice){
+            return "It's a tie! No points";
+        }
+        switch (humanChoice) {
+            case "rock":
+                if (computerChoice == "paper"){
+                    computerScore += 1;
+                    return "You lose! Paper beats Rock";
+                } else if (computerChoice == "scissors"){
+                    humanScore += 1
+                    return "You win! Rock beats Scissors";
+                }
+                break;
+            case "paper":
+                if (computerChoice == "rock") {
+                    humanScore += 1;
+                    return "You win! Paper beats Rock";
+                } else if (computerChoice == "scissors") {
+                    computerScore += 1
+                    return "You lose! Scissors beat Paper"
+                }
+                break;
+            case "scissors":
+                if (computerChoice == "rock") {
+                    computerScore += 1;
+                    return "You lose! Rock beats Scissors";
+                } else if (computerChoice == "paper") {
+                    humanScore += 1
+                    return "You win! Scissors beat paper";
+                }
+                break;
+            default:
+                return "Error, option not found.";
+        }
+    }
+
+    let humanScore = 0;
+    let computerScore = 0;
+}
