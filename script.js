@@ -37,6 +37,7 @@ function playRound(humanChoice, computerChoice){
                 humanScore += 1
                 return "You win! Rock beats Scissors";
             }
+            break;
         case "paper":
             if (computerChoice == "rock") {
                 humanScore += 1
@@ -45,6 +46,7 @@ function playRound(humanChoice, computerChoice){
                 computerScore += 1
                 return "You lose! Scissors beat Paper"
             }
+            break;
         case "scissors":
             if (computerChoice == "rock") {
                 computerScore += 1
@@ -53,9 +55,10 @@ function playRound(humanChoice, computerChoice){
                 humanScore += 1
                 return "You win! Scissors beat paper"
             }
-
+            break;
+        default:
+            return "Error, option not found."
     }
-        
 }
 
 let humanScore = 0
@@ -64,4 +67,6 @@ let computerScore = 0
 //let message = getHumanChoice()
 let human = getHumanChoice();
 let computer = getComputerChoice();
-console.log(playRound(human, computer)); 
+console.log(playRound(human, computer));
+
+
