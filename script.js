@@ -18,17 +18,6 @@ function getHumanChoice() {
     return message;
 }
 
-// Paper
-// Rock
-// Scissors
-
-
-//let message = getHumanChoice()
-let human = getHumanChoice();
-let computer = getComputerChoice();
-console.log(playRound(human, computer));
-
-
 function playGame(){
 
     function playRound(humanChoice, computerChoice){
@@ -73,4 +62,21 @@ function playGame(){
 
     let humanScore = 0;
     let computerScore = 0;
+
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log(`Current score: \nHuman: ${humanScore}\nComputer: ${computerScore}`)
+
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log(`Current score: \nHuman: ${humanScore}\nComputer: ${computerScore}`)
+
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log(`Current score: \nHuman: ${humanScore}\nComputer: ${computerScore}`)
+
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log(`Current score: \nHuman: ${humanScore}\nComputer: ${computerScore}`)
+
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log(`Final score: \nHuman: ${humanScore}\nComputer: ${computerScore}`)
 }
+
+playGame();
